@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Naija Chop palette: leaf green, palm-oil orange, on a cool market-paper ground */
+    --background: 75 17% 95%;
+    --foreground: 148 26% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 148 26% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 148 26% 11%;
+
+    --primary: 160 82% 24%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 143 29% 91%;
+
+    --secondary: 75 14% 90%;
+    --secondary-foreground: 148 22% 18%;
+
+    --muted: 75 14% 91%;
+    --muted-foreground: 144 8% 38%;
+
+    --accent: 20 88% 44%;
+    --accent-foreground: 0 0% 100%;
+    --accent-soft: 27 90% 93%;
+
+    --destructive: 8 72% 42%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 75 12% 84%;
+    --input: 75 12% 80%;
+    --ring: 160 82% 24%;
+
+    --radius: 0.5rem;
+
+    /* Macro colours */
+    --chart-protein: 160 60% 28%;
+    --chart-carbs: 42 90% 48%;
+    --chart-fat: 20 88% 52%;
+    --chart-fiber: 192 50% 40%;
+
+    --shadow-soft: 0 1px 2px hsl(148 26% 11% / 0.06);
+    --shadow-lift: 0 2px 8px hsl(148 26% 11% / 0.10);
+
+    --sidebar-background: 75 17% 95%;
+    --sidebar-foreground: 148 26% 11%;
+    --sidebar-primary: 160 82% 24%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 75 14% 91%;
+    --sidebar-accent-foreground: 148 22% 18%;
+    --sidebar-border: 75 12% 84%;
+    --sidebar-ring: 160 82% 24%;
+  }
+
+  .dark {
+    --background: 150 20% 7%;
+    --foreground: 75 15% 94%;
+
+    --card: 150 18% 10%;
+    --card-foreground: 75 15% 94%;
+
+    --popover: 150 18% 10%;
+    --popover-foreground: 75 15% 94%;
+
+    --primary: 152 55% 46%;
+    --primary-foreground: 150 30% 6%;
+    --primary-soft: 152 30% 15%;
+
+    --secondary: 150 14% 16%;
+    --secondary-foreground: 75 15% 90%;
+
+    --muted: 150 12% 15%;
+    --muted-foreground: 75 8% 62%;
+
+    --accent: 22 85% 56%;
+    --accent-foreground: 150 30% 6%;
+    --accent-soft: 22 40% 17%;
+
+    --destructive: 8 65% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 150 12% 20%;
+    --input: 150 12% 24%;
+    --ring: 152 55% 46%;
+
+    --sidebar-background: 150 20% 7%;
+    --sidebar-foreground: 75 15% 94%;
+    --sidebar-primary: 152 55% 46%;
+    --sidebar-primary-foreground: 150 30% 6%;
+    --sidebar-accent: 150 12% 15%;
+    --sidebar-accent-foreground: 75 15% 90%;
+    --sidebar-border: 150 12% 20%;
+    --sidebar-ring: 152 55% 46%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-semibold tracking-tight;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Flat, bordered surface. Hierarchy comes from borders and spacing, not shadow. */
+  .surface-card {
+    @apply bg-card rounded-xl border border-border;
+  }
+
+  .app-bar {
+    @apply bg-card border-b border-border;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .skeleton-shimmer {
+    background: linear-gradient(90deg, hsl(var(--muted)) 0%, hsl(var(--border)) 50%, hsl(var(--muted)) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

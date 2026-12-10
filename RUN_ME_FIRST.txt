@@ -1,0 +1,174 @@
+================================================================================
+                         NAIJA CHOP — SETUP & RUN GUIDE
+================================================================================
+A weekly meal planner built around Nigerian (and other local) cuisines. It
+generates a 7-day plan with recipes, macros, a priced grocery list and
+swappable meals, in the user's own language.
+
+Stack: Vite + React + TypeScript + Tailwind CSS (shadcn/ui)
+       Supabase (auth, profiles table, edge functions)
+       Google Gemini API (meal plans, prices, translation, images — via edge functions)
+
+Project root: c:\Users\bidif\OneDrive\Desktop\nourishly-planner-main
+
+--------------------------------------------------------------------------------
+PREREQUISITES
+--------------------------------------------------------------------------------
+1. Node.js must be installed.
+   Check:  node -v    (should print a version, e.g. v26.x)
+           npm  -v    (should print a version, e.g. 11.x)
+   If missing: download and install from https://nodejs.org/ (LTS).
+
+   NOTE: This repo was originally set up with Bun (there is a bun.lockb), but
+   Bun is NOT installed on this machine. Use npm instead. A package-lock.json
+   is present and node_modules is already installed, so npm will work.
+
+--------------------------------------------------------------------------------
+STEP 1 — INSTALL DEPENDENCIES
+--------------------------------------------------------------------------------
+Open a terminal in the project root:
+
+    cd "c:\Users\bidif\OneDrive\Desktop\nourishly-planner-main"
+    npm install
+
+(node_modules already exists in this copy, so this should be fast / a no-op.
+ Run it anyway to be safe after any file changes.)
+--------------------------------------------------------------------------------
+STEP 2 — ENVIRONMENT VARIABLES (.env)
+--------------------------------------------------------------------------------
+The file .env ALREADY EXISTS and is ALREADY FILLED IN with real Supabase
+credentials. Do NOT overwrite it.
+
+    c:\Users\bidif\OneDrive\Desktop\nourishly-planner-main\.env
+
+    VITE_SUPABASE_PROJECT_ID="pvtxylloywpkrufyysoj"
+    VITE_SUPABASE_PUBLISHABLE_KEY="eyJ... (anon key)"
+    VITE_SUPABASE_URL="https://pvtxylloywpkrufyysoj.supabase.co"
+
+If .env ever goes missing, copy the template:
+
+    cp .env.example .env
+    # then edit .env and paste your own Supabase URL, anon key and project id.
+
+These variables are read at build/run time (VITE_ prefix) and connect the app
+to your Supabase project.
+
+--------------------------------------------------------------------------------
+STEP 3 — SUPABASE
+--------------------------------------------------------------------------------
+The .env above points at a REMOTE Supabase project
+(https://pvtxylloywpkrufyysoj.supabase.co). Auth, profiles and the edge
+functions live there. You do NOT need to run Supabase locally to use the app.
+
+Optional: if you want a LOCAL Supabase for development, the config is in
+supabase/config.toml (API port 54321, DB port 54322, Studio port 54323).
+You would need the Supabase CLI installed and run `supabase start`, then point
+the .env at the local URLs. This is NOT required for the app to run.
+
+Edge functions present in supabase/functions/:
+    basket-tips, estimate-prices, generate-meals, parse-list,
+    read-price-tag, swap-meal, translate-ui, plus _shared (gemini.ts)
+
+--------------------------------------------------------------------------------
+STEP 4 — GEMINI API (REQUIRED FOR AI FEATURES)
+--------------------------------------------------------------------------------
+The app still loads without Gemini, but AI-powered features (meal plan
+generation, meal swapping, price estimates, UI translation, AI meal images)
+call Supabase edge functions that need a Google Gemini API key.
+
+1. Get an API key from Google AI Studio: https://aistudio.google.com/apikey
+2. Set it as a Supabase secret (requires the Supabase CLI logged in to your
+   project):
+
+       supabase secrets set GEMINI_API_KEY=your_key_here
+
+3. Deploy the edge functions:
+
+       supabase functions deploy generate-meals swap-meal estimate-prices translate-ui
+
+Optional Supabase secrets (defaults shown):
+
+    Secret              Default                      Purpose
+    GEMINI_TEXT_MODEL   gemini-2.5-flash             Meal plans, prices, translation
+    GEMINI_IMAGE_MODEL  gemini-2.5-flash-image       Meal photos
+    MEAL_IMAGES         ai                           Set "stock" to skip AI images
+
+All Gemini calls live in supabase/functions/_shared/gemini.ts.
+
+--------------------------------------------------------------------------------
+STEP 5 — RUN THE DEVELOPMENT SERVER
+--------------------------------------------------------------------------------
+    cd "c:\Users\bidif\OneDrive\Desktop\nourishly-planner-main"
+    npm run dev
+
+The Vite dev server starts on port 8080.
+Open in your browser:  http://localhost:8080
+
+- Signed-out visitors see the landing page (src/components/landing/).
+- Sign in at /auth  (use /auth?mode=signup to open sign-up).
+- Signed-in users see the meal planner at /.
+- /settings opens user settings.
+
+Keep the terminal running while you develop. Ctrl+C to stop the server.
+
+--------------------------------------------------------------------------------
+OTHER USEFUL SCRIPTS (package.json)
+--------------------------------------------------------------------------------
+    npm run dev     Start dev server on port 8080
+    npm run build   Create production build (outputs to dist/)
+    npm run preview Preview the production build locally
+    npm run lint    Run ESLint
+
+--------------------------------------------------------------------------------
+HOW TO VERIFY EVERYTHING IS WORKING
+--------------------------------------------------------------------------------
+1. npm install   -> completes without errors
+2. npm run dev   -> shows "Vite ... ready in ... ms" and "Local: http://localhost:8080/"
+3. Open http://localhost:8080 -> landing page loads with dish photos (public/plates/)
+4. Click sign-in -> /auth page loads; you can sign up / sign in (Supabase auth)
+5. After signing in, the planner loads at /
+6. (Optional) Generate a meal plan -> requires Gemini key set in Supabase (Step 4)
+
+--------------------------------------------------------------------------------
+TROUBLESHOOTING
+--------------------------------------------------------------------------------
+"Port 8080 is already in use"
+    -> Stop the other dev server, or change the port in vite.config.ts
+       (server.port) and restart.
+
+node_modules missing / dependency errors
+    -> Run: npm install
+
+Supabase auth errors
+    -> Confirm .env has the correct VITE_SUPABASE_URL and
+       VITE_SUPABASE_PUBLISHABLE_KEY for your project.
+    -> In the Supabase Dashboard, ensure Email auth is enabled and
+       your localhost URL is added to redirect URLs (if using local dev).
+
+AI features do nothing / fail silently
+    -> You skipped Step 4. Set GEMINI_API_KEY as a Supabase secret and deploy
+       the edge functions, then reload the app.
+
+TypeScript / lint complaints
+    -> Run: npm run lint
+
+"bun: command not found"
+    -> Expected on this machine. Use npm (npm install / npm run dev), not bun.
+
+--------------------------------------------------------------------------------
+QUICK REFERENCE — FILES YOU'LL TOUCH
+--------------------------------------------------------------------------------
+.env                Runtime Supabase config (already filled in)
+.env.example        Template for .env
+package.json        Scripts + dependencies (npm)
+vite.config.ts      Vite config — dev server on :8080, alias @ -> ./src
+tailwind.config.ts  Tailwind theme + dark-mode config
+supabase/config.toml Local Supabase port/schema settings (optional)
+supabase/functions/ Edge functions (Gemini-powered)
+src/                React app source (pages/, components/, contexts/, hooks/, etc.)
+public/plates/      Dish photos used on the landing page
+README.md           Original project README
+
+================================================================================
+END OF GUIDE
+================================================================================

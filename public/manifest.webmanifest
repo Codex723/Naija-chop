@@ -1,0 +1,10 @@
+{
+  "name": "SabiPrice",
+  "short_name": "SabiPrice",
+  "description": "Know the price before you leave the house.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F3",
+  "theme_color": "#1F7A4D",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
