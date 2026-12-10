@@ -1,47 +1,46 @@
 # Naija Chop
 
-A weekly meal planner for local and continental cuisines. It generates a 7-day plan with recipes, macros, a priced grocery list and swappable meals, in the user's own language. AI features run on the Google Gemini API.
+A love letter to the table.
 
-## Stack
+---
 
-- Vite, React, TypeScript, Tailwind CSS, shadcn/ui
-- Supabase for auth, the `profiles` table and edge functions
-- Google Gemini API (called directly from the edge functions)
+Naija Chop is a personal, public kitchen notebook—a place where West African food meets the rhythm of a week. It plans seven days of meals, prices the grocery list, suggests swaps when you don't have what you need, and speaks to you in your own language. It is built for the cook who wants to feed their people well, without the mental load of staring into the fridge at 6 p.m.
 
-## Getting started
+## The Heart
 
-```sh
-npm install
-npm run dev
-```
+Food is memory. A pot of egusi is a Sunday. Jollof is a celebration. Pepper soup is medicine. Naija Chop exists because those dishes deserve to be cooked more often, not just on holidays.
 
-Copy `.env.example` to `.env` and fill in your Supabase project values.
+This is not a restaurant app. It is not a delivery service. It is not another generic meal planner that thinks "African cuisine" begins and ends with jollof rice.
 
-## Gemini setup
+Naija Chop is for the home cook. The one who knows that the best meals are made with instinct, seasoned with patience, and eaten around a table that feels like home.
 
-1. Create an API key in [Google AI Studio](https://aistudio.google.com/apikey).
-2. Store it as a Supabase secret and deploy the functions:
+## How It Should Be
 
-```sh
-supabase secrets set --env-file .env
-supabase functions deploy meal-image generate-meals swap-meal estimate-prices translate-ui
-```
+**It should feel like a kitchen, not a dashboard.**  
+Open the app and you should see food—plates, colors, ingredients, stories—not spreadsheets.
 
-Optional secrets:
+**It should speak your language.**  
+Whether you think in English, Yoruba, Igbo, Hausa, or Pidgin, the plan should meet you where you are. Translation is not an afterthought here; it is part of the table setting.
 
-| Secret | Default | Purpose |
-| --- | --- | --- |
-| `GEMINI_TEXT_MODEL` | `gemini-3.5-flash-lite` | Model for meal plans, prices and translation |
-| `GEMINI_IMAGE_MODEL` | `gemini-3.1-flash-image` | Model for meal photos |
+**It should respect your wallet.**  
+Every plan comes with a priced grocery list so you know what the week will cost before you step into the market. No surprises.
 
-All Gemini calls live in `supabase/functions/_shared/gemini.ts`.
+**It should let you change your mind.**  
+Don't like egusi on Tuesday? Swap it. Ran out of spinach? Use what you have. The app bends to your kitchen, not the other way around.
 
-## Scripts
+**It should be quiet.**  
+No ads. No subscriptions. No nags. Just your plan, your list, and your food.
 
-- `npm run dev` starts the dev server on port 8080
-- `npm run build` creates a production build
-- `npm run lint` runs ESLint
+## The Table
 
-## Landing page
+A week of meals. A cart of ingredients. A few recipes you can cook with your eyes closed. AI suggestions when you're stuck, grounded in real dishes and real prices. A space to save the meals that worked and return to them next month.
 
-Signed-out visitors see a pinned scroll-story landing page (`src/components/landing/`). The plates are photos in `public/plates/` (1100x1100 transparent WebP, cut to a circle so they can rotate and be revealed over each other); the dish list and sample week live in `dishes.ts`. The ingredients that drift past in the background are transparent WebP cut-outs in `public/ingredients/` (listed in `ingredients.ts`; their positions, sizes and speeds are in the `FLOATERS` list in `Landing.tsx`). Sign-in lives at `/auth` (`/auth?mode=signup` opens sign-up).
+This is where planning stops being a chore and starts being part of the rhythm of cooking.
+
+## Public, but Personal
+
+Naija Chop is open for anyone to see, use, and learn from. But it is personal. It was written by one person, for one kitchen, for the people they love. If you find something here that helps you feed your family better, that is enough.
+
+---
+
+_Thank you for being at the table._
