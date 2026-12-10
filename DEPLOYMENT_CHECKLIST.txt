@@ -1,0 +1,161 @@
+================================================================================
+NAIJA CHOP — DEPLOYMENT CHECKLIST
+================================================================================
+A step-by-step guide to take this project from localhost to live online.
+No steps to "make" the app — this is purely how to deploy what already exists.
+
+================================================================================
+BEFORE YOU START
+================================================================================
+You need:
+1. A GitHub account (repo already created: https://github.com/Codex723/Naija-chop)
+2. A free Supabase account (https://supabase.com)
+3. A Google Gemini API key (https://aistudio.google.com/apikey)
+4. A hosting account (Vercel: https://vercel.com, or Netlify: https://netlify.com)
+5. A custom domain (optional — you can use the free Vercel/Netlify subdomain)
+
+================================================================================
+STEP 2: PUSH DATABASE MIGRATIONS
+================================================================================
+Locally, in the project folder:
+1. Install the Supabase CLI if you haven't: npm install -g supabase
+2. Log in: npx supabase login
+3. Link your project: npx supabase link --project-ref YOUR_PROJECT_REF
+4. Push the schema: npx supabase db push
+
+This creates:
+- public.profiles table (RLS enabled)
+- public.weekly_plans table (RLS enabled)
+- All policies, triggers, and functions
+
+Verify in Supabase Dashboard → Table Editor that profiles and weekly_plans exist.
+
+================================================================================
+STEP 3: DEPLOY EDGE FUNCTIONS
+================================================================================
+Deploy all functions that power AI features:
+npx supabase functions deploy generate-meals
+npx supabase functions deploy swap-meal
+npx supabase functions deploy estimate-prices
+npx supabase functions deploy translate-ui
+npx supabase functions deploy meal-image
+npx supabase functions deploy basket-tips
+npx supabase functions deploy parse-list
+npx supabase functions deploy read-price-tag
+
+Verify in Supabase Dashboard → Edge Functions that all 8 are listed and active.
+================================================================================
+STEP 4: CREATE STORAGE BUCKET
+================================================================================
+The meal-image function saves dish photos to Supabase Storage.
+1. Go to Supabase Dashboard → Storage
+2. Create a new bucket called: meal-images
+3. Set it to Public (so generated image URLs are accessible)
+4. Copy the bucket name — the code already references "meal-images"
+================================================================================
+STEP 5: CONFIGURE SUPABASE AUTH URLS (CRITICAL)
+================================================================================
+Without this, sign-in/sign-up will break on your live domain.
+
+1. Go to Supabase Dashboard → Authentication → URL Configuration
+2. Set Site URL to your live domain, e.g.:
+   https://yourdomain.com
+   (or https://naija-chop.vercel.app if using Vercel's free domain)
+3. Add Redirect URLs:
+   https://yourdomain.com/**
+   https://yourdomain.com/auth
+   https://yourdomain.com/reset-password
+4. Click Save
+
+If you use Google sign-in, also:
+5. Go to Google Cloud Console → APIs & Services → OAuth consent screen → Publish your app
+6. Add your live domain to Authorized JavaScript origins
+7. Add https://YOUR_PROJECT_REF.supabase.co/auth/v1/callback to Authorized redirect URIs
+8. In Supabase Dashboard → Authentication → Providers → Google: enable it and add your Client ID/Secret
+================================================================================
+STEP 6: ADD ENV VARS TO YOUR HOST
+================================================================================
+On Vercel (recommended):
+1. Import https://github.com/Codex723/Naija-chop into Vercel
+2. Framework preset: Vite
+3. Build command: npm run build
+4. Output directory: dist
+5. Install command: npm install
+6. Go to Project Settings → Environment Variables and add:
+   - VITE_SUPABASE_URL = https://your-project-ref.supabase.co
+   - VITE_SUPABASE_PUBLISHABLE_KEY = your anon key
+   - VITE_SUPABASE_PROJECT_ID = your-project-ref
+7. Redeploy
+
+On Netlify:
+1. Connect the GitHub repo
+2. Build command: npm run build
+3. Publish directory: dist
+4. Go to Site Settings → Environment variables and add the same 3 VITE_ variables
+5. Deploy
+================================================================================
+STEP 7: SECURITY FIXES (DO BEFORE LAUNCH)
+================================================================================
+1. CORS wildcard — In supabase/functions/_shared/gemini.ts, change:
+   "Access-Control-Allow-Origin": "*"
+   to your actual domain, e.g.:
+   "Access-Control-Allow-Origin": "https://yourdomain.com"
+
+2. vercel.json — Currently only has a rewrite. Add security headers:
+   {
+     "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+     "headers": [
+       {
+         "source": "/(.*)",
+         "headers": [
+           { "key": "X-Content-Type-Options", "value": "nosniff" },
+           { "key": "X-Frame-Options", "value": "DENY" },
+           { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+         ]
+       }
+     ]
+   }
+
+3. TypeScript strict mode — In tsconfig.app.json, change:
+   "strict": false
+   to:
+   "strict": true
+   Then run npm run build to catch type errors before deploying.
+================================================================================
+STEP 8: OPTIONAL BUT RECOMMENDED
+================================================================================
+- Privacy Policy page: Auth.tsx links to Terms and Privacy Policy. Create those pages if you don't have them.
+- CI/CD: Add a GitHub Actions workflow that runs npm run build on push and deploys to your host.
+- Error tracking: Consider adding Sentry for production error monitoring.
+- Self-host fonts: index.html loads Google Fonts externally. For GDPR/privacy, consider self-hosting Figtree and Bricolage Grotesque.
+================================================================================
+VERIFICATION (AFTER DEPLOY)
+================================================================================
+Visit your live URL and confirm:
+- Landing page loads
+- Sign up / sign in works
+- Google sign-in works (if enabled)
+- Onboarding flows through to Dashboard
+- Generate a meal plan (tests generate-meals edge function + GEMINI_API_KEY)
+- Swap a meal (tests swap-meal)
+- View grocery list and prices (tests estimate-prices)
+- Take a meal photo / snap a meal (tests meal-image + storage bucket)
+- Language translation works (tests translate-ui)
+
+If anything fails:
+- Check Supabase Dashboard → Edge Functions → Logs
+- Check browser console for VITE_SUPABASE errors
+- Confirm your domain is added to Supabase Auth redirect URLs
+
+================================================================================
+FILES TO IGNORE / NOT PUSH TO GITHUB
+================================================================================
+These are already in .gitignore — never commit them:
+- .env (contains your live Supabase keys)
+- node_modules/
+- dist/
+- .supabase/ (local Supabase CLI state)
+
+================================================================================
+END OF CHECKLIST
+================================================================================
