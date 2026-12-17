@@ -33,14 +33,14 @@ const KEYS_WIDE: [number, Pose][] = [
   [7.5, { x: 0.5, y: 0.54, s: 0.82, r: 250 }],
 ];
 const KEYS_TALL: [number, Pose][] = [
-  [0, { x: 0.5, y: 0.5, s: 0.9, r: -6 }],
-  [0.4, { x: 0.5, y: 0.5, s: 1, r: 0 }],
-  [1.6, { x: 0.5, y: 0.5, s: 1.02, r: 70 }],
-  [3.4, { x: 0.5, y: 0.5, s: 1.02, r: 70 }],
-  [4.2, { x: 0.5, y: 0.34, s: 0.62, r: 120 }],
-  [5.8, { x: 0.5, y: 0.34, s: 0.62, r: 165 }],
-  [6.5, { x: 0.5, y: 0.56, s: 0.85, r: 215 }],
-  [7.5, { x: 0.5, y: 0.56, s: 0.87, r: 250 }],
+  [0, { x: 0.5, y: 0.46, s: 0.92, r: -6 }],
+  [0.4, { x: 0.5, y: 0.46, s: 1, r: 0 }],
+  [1.6, { x: 0.5, y: 0.39, s: 0.94, r: 70 }],
+  [3.4, { x: 0.5, y: 0.39, s: 0.94, r: 70 }],
+  [4.2, { x: 0.5, y: 0.3, s: 0.58, r: 120 }],
+  [5.8, { x: 0.5, y: 0.3, s: 0.58, r: 165 }],
+  [6.5, { x: 0.5, y: 0.53, s: 0.74, r: 215 }],
+  [7.5, { x: 0.5, y: 0.53, s: 0.76, r: 250 }],
 ];
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -159,7 +159,7 @@ export const Landing = () => {
 
       // plate pose from the smoothed value
       const pose = poseAt(tall ? KEYS_TALL : KEYS_WIDE, shown);
-      const diameter = tall ? Math.min(H * 0.5, W * 0.92) : Math.min(H * 0.6, W * 0.8);
+      const diameter = tall ? Math.min(H * 0.42, W * 0.8) : Math.min(H * 0.6, W * 0.8);
       const sc = (diameter / 660) * pose.s;
       plateRef.current?.setAttribute(
         'transform',
@@ -177,7 +177,7 @@ export const Landing = () => {
         const fl = FLOATERS[i];
         const yf = ((((fl.y - shown * 0.07 * fl.sp) % 1.2) + 1.2) % 1.2) - 0.1;
         const k = tall ? 0.7 : 1;
-        el.style.display = tall && !fl.phone ? 'none' : '';
+        el.style.display = tall ? 'none' : '';
         const avoid = tall ? weekAmt : Math.max(fl.x < 0.15 ? pickAmt : 0, fl.x > 0.6 ? weekAmt : 0);
         el.style.opacity = String((tall ? 0.9 : 1) - 0.8 * avoid);
         el.setAttribute('transform', `translate(${(fl.x * W).toFixed(1)} ${(yf * H).toFixed(1)}) rotate(${(shown * 30 * fl.spin).toFixed(1)}) scale(${k})`);
