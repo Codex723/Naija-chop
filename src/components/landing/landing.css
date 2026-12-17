@@ -30,9 +30,11 @@
   display: flex; align-items: center; justify-content: space-between;
   padding: calc(22 * var(--u)) calc(40 * var(--u));
 }
+.lp-nav > a { display: inline-flex; align-items: center; min-height: 44px; }
 .lp-nav-actions { display: flex; align-items: center; gap: calc(22 * var(--u)); }
 
 .lp-link {
+  display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap;
   font-weight: 600; font-size: max(14px, calc(16 * var(--u))); color: var(--ink);
   text-decoration: none; text-underline-offset: 4px;
 }
@@ -130,8 +132,9 @@
 
 /* ---------- small screens ---------- */
 @media (max-width: 820px), (max-aspect-ratio: 1/1) {
-  .lp-nav { padding: 16px 20px; }
-  .lp-nav-actions { gap: 16px; }
+  .lp-nav { padding: 14px 16px; gap: 10px; }
+  .lp-nav-actions { gap: 10px; }
+  .lp-nav .lp-btn-sm { padding: 0 16px; }
   .lp-top, .lp-beat .lp-top { top: 84px; width: calc(100vw - 40px); }
   .lp-hero-head, .lp-title { font-size: min(14vw, 80px); bottom: max(28px, 4vh); }
   .lp-title.sm { font-size: min(9vw, 56px); line-height: 1; }
@@ -139,7 +142,8 @@
   .lp-badge { left: auto; right: 18px; width: 92px; height: 92px; bottom: auto; top: calc(100vh - max(28px, 4vh) - 2 * min(14vw, 80px) - 110px); }
   .lp-info { top: auto; right: 20px; bottom: calc(max(28px, 4vh) + min(14vw, 80px) + 22px); max-width: calc(100vw - 210px); }
   .lp-info-name { font-size: 18px; }
-  .lp-swatches { top: auto; margin-top: 0; left: auto; right: 20px; flex-direction: row; gap: 12px; bottom: calc(max(28px, 4vh) + min(14vw, 80px) + 112px); }
+  .lp-swatches { top: auto; margin-top: 0; left: auto; right: 20px; flex-direction: row; gap: 10px; bottom: calc(max(28px, 4vh) + min(14vw, 80px) + 112px); }
+  .lp-sw { width: 40px; height: 40px; }
   .lp-pick-cta { right: auto; left: 20px; bottom: calc(max(28px, 4vh) + min(14vw, 80px) + 22px); }
   .lp-week { left: 20px; right: 20px; width: auto; top: 50vh; transform: none; }
   .lp-beat .lp-week.fx { transform: translateY(14px); }

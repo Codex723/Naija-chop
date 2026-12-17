@@ -127,7 +127,7 @@ ${meal.instructions.map((inst, i) => `${i + 1}. ${inst}`).join('\n')}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4 bg-black/50 backdrop-blur-sm"
       onClick={onClose}
     >
       <motion.div
@@ -135,14 +135,14 @@ ${meal.instructions.map((inst, i) => `${i + 1}. ${inst}`).join('\n')}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.9, opacity: 0 }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md bg-card rounded-2xl shadow-xl overflow-hidden"
+        className="my-auto w-full max-w-md bg-card rounded-2xl shadow-xl overflow-hidden"
       >
         <div className="p-6">
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-xl font-display text-foreground">{t.shareRecipeTitle}</h3>
             <button
               onClick={onClose}
-              className="p-2 rounded-full hover:bg-secondary transition-colors"
+              className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-secondary transition-colors"
             >
               <X className="w-5 h-5 text-muted-foreground" />
             </button>
@@ -245,7 +245,7 @@ export const MealCard = ({ meal, index, onSwap, isSwapping, country }: MealCardP
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
                   onClick={() => setShowShare(true)}
-                  className="p-1.5 rounded-lg hover:bg-secondary transition-colors text-muted-foreground hover:text-primary"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-secondary transition-colors text-muted-foreground hover:text-primary"
                   title={t.shareRecipe}
                 >
                   <Share2 className="w-4 h-4" />
@@ -256,7 +256,7 @@ export const MealCard = ({ meal, index, onSwap, isSwapping, country }: MealCardP
                     whileTap={{ scale: 0.9 }}
                     onClick={() => onSwap(meal.id)}
                     disabled={isSwapping}
-                    className="p-1.5 rounded-lg hover:bg-secondary transition-colors text-muted-foreground hover:text-primary disabled:opacity-50"
+                    className="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-secondary transition-colors text-muted-foreground hover:text-primary disabled:opacity-50"
                     title={t.swapMeal}
                   >
                     <RefreshCw className={`w-4 h-4 ${isSwapping ? 'animate-spin' : ''}`} />
@@ -277,7 +277,7 @@ export const MealCard = ({ meal, index, onSwap, isSwapping, country }: MealCardP
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
                   onClick={() => setShowShare(true)}
-                  className="p-1.5 rounded-lg hover:bg-secondary transition-colors text-muted-foreground hover:text-primary"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-secondary transition-colors text-muted-foreground hover:text-primary"
                   title={t.shareRecipe}
                 >
                   <Share2 className="w-4 h-4" />
@@ -288,7 +288,7 @@ export const MealCard = ({ meal, index, onSwap, isSwapping, country }: MealCardP
                     whileTap={{ scale: 0.9 }}
                     onClick={() => onSwap(meal.id)}
                     disabled={isSwapping}
-                    className="p-1.5 rounded-lg hover:bg-secondary transition-colors text-muted-foreground hover:text-primary disabled:opacity-50"
+                    className="flex h-10 w-10 items-center justify-center rounded-lg hover:bg-secondary transition-colors text-muted-foreground hover:text-primary disabled:opacity-50"
                     title={t.swapMeal}
                   >
                     <RefreshCw className={`w-4 h-4 ${isSwapping ? 'animate-spin' : ''}`} />
@@ -333,7 +333,7 @@ export const MealCard = ({ meal, index, onSwap, isSwapping, country }: MealCardP
 
           <motion.button
             onClick={() => setIsExpanded(!isExpanded)}
-            className="w-full flex items-center justify-center gap-2 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+            className="w-full flex min-h-11 items-center justify-center gap-2 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             {isExpanded ? t.hideDetails : t.viewRecipe}
             {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -355,7 +355,7 @@ export const MealCard = ({ meal, index, onSwap, isSwapping, country }: MealCardP
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={() => setShowShare(true)}
-                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-medium"
+                    className="flex min-h-11 items-center gap-2 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-medium"
                   >
                     <Share2 className="w-4 h-4" />
                     {t.shareRecipe}
@@ -365,8 +365,8 @@ export const MealCard = ({ meal, index, onSwap, isSwapping, country }: MealCardP
                   <h4 className="text-sm font-medium text-foreground mb-2">{t.ingredients}</h4>
                   <ul className="space-y-1">
                     {meal.ingredients.map((ingredient, i) => (
-                      <li key={i} className="text-sm text-muted-foreground flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                      <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                         {ingredient}
                       </li>
                     ))}

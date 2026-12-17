@@ -81,7 +81,7 @@ export const GroceryList = ({ items, onToggleItem, country }: GroceryListProps) 
       <div className="flex gap-2 overflow-x-auto pb-4 mb-4 scrollbar-hide">
         <button
           onClick={() => setActiveCategory(null)}
-          className={`flex-shrink-0 px-4 py-2 rounded-full text-sm transition-all ${
+          className={`min-h-11 flex-shrink-0 px-4 py-2.5 rounded-full text-sm transition-all ${
             activeCategory === null
               ? 'bg-primary text-primary-foreground'
               : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'
@@ -95,7 +95,7 @@ export const GroceryList = ({ items, onToggleItem, country }: GroceryListProps) 
             <button
               key={category}
               onClick={() => setActiveCategory(category)}
-              className={`flex-shrink-0 px-4 py-2 rounded-full text-sm transition-all ${
+              className={`min-h-11 flex-shrink-0 px-4 py-2.5 rounded-full text-sm transition-all ${
                 activeCategory === category
                   ? 'bg-primary text-primary-foreground'
                   : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'
@@ -144,7 +144,7 @@ export const GroceryList = ({ items, onToggleItem, country }: GroceryListProps) 
                 </AnimatePresence>
               </motion.div>
               <div className="flex-1 min-w-0">
-                <span className={`block truncate ${item.checked ? 'text-muted-foreground line-through' : 'text-foreground'}`}>
+                <span className={`block break-words ${item.checked ? 'text-muted-foreground line-through' : 'text-foreground'}`}>
                   {item.name}
                 </span>
                 <span className="text-xs text-muted-foreground">{item.category}</span>

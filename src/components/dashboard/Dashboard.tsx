@@ -343,31 +343,31 @@ export const Dashboard = ({ preferences }: DashboardProps) => {
           <TabsList className="grid h-auto w-full max-w-lg grid-cols-4 gap-0 rounded-none border-b border-border bg-transparent p-0">
             <TabsTrigger
               value="meals"
-              className="gap-2 rounded-none border-b-2 border-transparent py-3 text-muted-foreground shadow-none data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none"
+              className="min-h-11 flex-col gap-1 rounded-none border-b-2 border-transparent px-1 py-2.5 text-xs sm:flex-row sm:gap-2 sm:text-sm text-muted-foreground shadow-none data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none"
             >
               <Calendar className="w-4 h-4" />
-              <span className="hidden sm:inline">{t.mealsTab}</span>
+              <span>{t.mealsTab}</span>
             </TabsTrigger>
             <TabsTrigger
               value="snap"
-              className="gap-2 rounded-none border-b-2 border-transparent py-3 text-muted-foreground shadow-none data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none"
+              className="min-h-11 flex-col gap-1 rounded-none border-b-2 border-transparent px-1 py-2.5 text-xs sm:flex-row sm:gap-2 sm:text-sm text-muted-foreground shadow-none data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none"
             >
               <Camera className="w-4 h-4" />
-              <span className="hidden sm:inline">{t.snapTab}</span>
+              <span>{t.snapTab}</span>
             </TabsTrigger>
             <TabsTrigger
               value="grocery"
-              className="gap-2 rounded-none border-b-2 border-transparent py-3 text-muted-foreground shadow-none data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none"
+              className="min-h-11 flex-col gap-1 rounded-none border-b-2 border-transparent px-1 py-2.5 text-xs sm:flex-row sm:gap-2 sm:text-sm text-muted-foreground shadow-none data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none"
             >
               <ShoppingBasket className="w-4 h-4" />
-              <span className="hidden sm:inline">{t.groceryTab}</span>
+              <span>{t.groceryTab}</span>
             </TabsTrigger>
             <TabsTrigger
               value="summary"
-              className="gap-2 rounded-none border-b-2 border-transparent py-3 text-muted-foreground shadow-none data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none"
+              className="min-h-11 flex-col gap-1 rounded-none border-b-2 border-transparent px-1 py-2.5 text-xs sm:flex-row sm:gap-2 sm:text-sm text-muted-foreground shadow-none data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none"
             >
               <TrendingUp className="w-4 h-4" />
-              <span className="hidden sm:inline">{t.summaryTab}</span>
+              <span>{t.summaryTab}</span>
             </TabsTrigger>
           </TabsList>
 

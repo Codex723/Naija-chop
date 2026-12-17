@@ -21,7 +21,7 @@ export const Logo = ({ className, showWordmark = true, size = 32 }: LogoProps) =
       />
     </svg>
     {showWordmark && (
-      <span className="font-display text-xl font-bold tracking-tight text-foreground">Naija Chop</span>
+      <span className="whitespace-nowrap font-display text-lg font-bold tracking-tight text-foreground sm:text-xl">Naija Chop</span>
     )}
   </span>
 );

@@ -14,7 +14,7 @@ const NotFound = () => {
       <Logo />
       <h1 className="mt-10 font-display text-5xl font-bold">404</h1>
       <p className="mt-2 text-muted-foreground">We couldn’t find that page.</p>
-      <Link to="/" className="mt-6 font-semibold text-primary underline-offset-4 hover:underline">
+      <Link to="/" className="mt-4 inline-flex min-h-11 items-center px-2 font-semibold text-primary underline-offset-4 hover:underline">
         Back to your meals
       </Link>
     </div>

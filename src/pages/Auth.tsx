@@ -242,7 +242,7 @@ const Auth = () => {
                   <Input id="confirm" type="password" autoComplete="new-password" value={details.confirm} onChange={(e) => setDetails({ ...details, confirm: e.target.value })} />
                 </div>
             ) : (
-              <button type="button" onClick={forgotPassword} className="text-sm font-medium text-primary hover:underline">Forgot password?</button>
+              <button type="button" onClick={forgotPassword} className="-my-2 inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline">Forgot password?</button>
             )}
 
             <Button
@@ -305,7 +305,7 @@ const Auth = () => {
                 <button
                   type="button"
                   onClick={() => setMode('signup')}
-                  className="text-primary hover:underline font-medium"
+                  className="-my-2 inline-flex min-h-11 items-center px-1 text-primary hover:underline font-medium"
                 >
                   Sign up
                 </button>
@@ -316,7 +316,7 @@ const Auth = () => {
                 <button
                   type="button"
                   onClick={() => setMode('login')}
-                  className="text-primary hover:underline font-medium"
+                  className="-my-2 inline-flex min-h-11 items-center px-1 text-primary hover:underline font-medium"
                 >
                   Sign in
                 </button>

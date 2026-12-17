@@ -148,6 +148,7 @@ const Settings = () => {
                 variant="ghost"
                 size="icon"
                 onClick={() => navigate('/')}
+                aria-label="Back to your meals"
               >
                 <ArrowLeft className="w-5 h-5" />
               </Button>
