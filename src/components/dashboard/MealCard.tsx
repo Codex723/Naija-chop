@@ -8,10 +8,10 @@ import { useLanguage } from '@/contexts/LanguageContext';
 
 const imageCache = new Map<string, Promise<string>>();
 
-const useMealImage = (name: string, country: string) => {
+const useMealImage = (name: string, country: string, plateImage?: string) => {
   const [url, setUrl] = useState('');
   useEffect(() => {
-    let active = true;
+    if (plateImage) return; let active = true;
     const key = `${country}|${name}`;
     if (!imageCache.has(key)) {
       imageCache.set(key, supabase.functions.invoke('meal-image', { body: { name, country } }).then(({ data }) => {
@@ -22,8 +22,8 @@ const useMealImage = (name: string, country: string) => {
     setUrl('');
     imageCache.get(key)!.then(value => active && setUrl(value));
     return () => { active = false; };
-  }, [name, country]);
-  return url;
+  }, [name, country, plateImage]);
+  return plateImage ?? url;
 };
 
 interface MealCardProps {
@@ -189,7 +189,7 @@ ${meal.instructions.map((inst, i) => `${i + 1}. ${inst}`).join('\n')}
 };
 
 export const MealCard = ({ meal, index, onSwap, isSwapping, country }: MealCardProps) => {
-  const imageUrl = useMealImage(meal.name, country);
+  const imageUrl = useMealImage(meal.name, country, meal.imageUrl);
   const { t } = useLanguage();
   const [isExpanded, setIsExpanded] = useState(false);
   const [showShare, setShowShare] = useState(false);
