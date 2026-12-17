@@ -5,6 +5,7 @@ const sampleMeals: Meal[] = [
   {
     id: '1',
     name: 'Akara with Ogi (Pap)',
+    imageUrl: '/plates/akara.webp',
     calories: 380,
     macros: { protein: 14, carbs: 52, fat: 12, fiber: 6 },
     mealTime: 'breakfast',
@@ -34,6 +35,7 @@ const sampleMeals: Meal[] = [
   {
     id: '2',
     name: 'Yam & Egg Sauce',
+    imageUrl: '/plates/yam-egg-sauce.webp',
     calories: 450,
     macros: { protein: 18, carbs: 58, fat: 16, fiber: 4 },
     mealTime: 'breakfast',
@@ -64,6 +66,7 @@ const sampleMeals: Meal[] = [
   {
     id: '3',
     name: 'Fried Plantain with Eggs (Dodo & Eggs)',
+    imageUrl: '/plates/dodo-eggs.webp',
     calories: 410,
     macros: { protein: 16, carbs: 48, fat: 18, fiber: 4 },
     mealTime: 'breakfast',
@@ -95,6 +98,7 @@ const sampleMeals: Meal[] = [
   {
     id: '4',
     name: 'Jollof Rice with Grilled Chicken',
+    imageUrl: '/plates/jollof.webp',
     calories: 620,
     macros: { protein: 42, carbs: 65, fat: 18, fiber: 4 },
     mealTime: 'lunch',
@@ -134,6 +138,7 @@ const sampleMeals: Meal[] = [
   {
     id: '5',
     name: 'Egusi Soup with Pounded Yam',
+    imageUrl: '/plates/egusi.webp',
     calories: 680,
     macros: { protein: 38, carbs: 62, fat: 32, fiber: 8 },
     mealTime: 'lunch',
@@ -170,6 +175,7 @@ const sampleMeals: Meal[] = [
   {
     id: '6',
     name: 'Banga Soup with Starch',
+    imageUrl: '/plates/banga-starch.webp',
     calories: 720,
     macros: { protein: 40, carbs: 58, fat: 38, fiber: 6 },
     mealTime: 'lunch',
@@ -206,6 +212,7 @@ const sampleMeals: Meal[] = [
   {
     id: '7',
     name: 'Oha Soup with Fufu',
+    imageUrl: '/plates/oha-fufu.webp',
     calories: 650,
     macros: { protein: 42, carbs: 52, fat: 30, fiber: 7 },
     mealTime: 'lunch',
@@ -242,6 +249,7 @@ const sampleMeals: Meal[] = [
   {
     id: '8',
     name: 'Edikaikong Soup with Garri',
+    imageUrl: '/plates/edikaikong-garri.webp',
     calories: 590,
     macros: { protein: 38, carbs: 45, fat: 28, fiber: 12 },
     mealTime: 'lunch',
@@ -279,6 +287,7 @@ const sampleMeals: Meal[] = [
   {
     id: '9',
     name: 'Tuwo Shinkafa with Miyan Kuka',
+    imageUrl: '/plates/tuwo-miyan-kuka.webp',
     calories: 550,
     macros: { protein: 25, carbs: 78, fat: 14, fiber: 6 },
     mealTime: 'lunch',
@@ -312,6 +321,7 @@ const sampleMeals: Meal[] = [
   {
     id: '10',
     name: 'Porridge Yam (Asaro)',
+    imageUrl: '/plates/porridge-yam.webp',
     calories: 520,
     macros: { protein: 12, carbs: 72, fat: 20, fiber: 8 },
     mealTime: 'lunch',
@@ -347,6 +357,7 @@ const sampleMeals: Meal[] = [
   {
     id: '11',
     name: 'Beans & Plantain Porridge',
+    imageUrl: '/plates/beans-plantain-porridge.webp',
     calories: 520,
     macros: { protein: 18, carbs: 72, fat: 14, fiber: 12 },
     mealTime: 'lunch',
@@ -382,6 +393,7 @@ const sampleMeals: Meal[] = [
   {
     id: '12',
     name: 'Pepper Soup with Catfish',
+    imageUrl: '/plates/pepper-soup-catfish.webp',
     calories: 380,
     macros: { protein: 42, carbs: 12, fat: 18, fiber: 3 },
     mealTime: 'dinner',
@@ -414,6 +426,7 @@ const sampleMeals: Meal[] = [
   {
     id: '13',
     name: 'Ofada Rice with Ayamase Sauce',
+    imageUrl: '/plates/ofada-ayamase.webp',
     calories: 580,
     macros: { protein: 32, carbs: 58, fat: 24, fiber: 5 },
     mealTime: 'dinner',
@@ -450,6 +463,7 @@ const sampleMeals: Meal[] = [
   {
     id: '14',
     name: 'Efo Riro with Amala',
+    imageUrl: '/plates/efo-riro-amala.webp',
     calories: 590,
     macros: { protein: 35, carbs: 55, fat: 26, fiber: 9 },
     mealTime: 'dinner',
@@ -485,6 +499,7 @@ const sampleMeals: Meal[] = [
   {
     id: '15',
     name: 'Gizdodo (Gizzard & Plantain)',
+    imageUrl: '/plates/gizdodo.webp',
     calories: 420,
     macros: { protein: 28, carbs: 38, fat: 18, fiber: 4 },
     mealTime: 'dinner',
@@ -522,6 +537,7 @@ const sampleMeals: Meal[] = [
   {
     id: '16',
     name: 'Suya (Grilled Spiced Meat)',
+    imageUrl: '/plates/suya.webp',
     calories: 280,
     macros: { protein: 28, carbs: 8, fat: 16, fiber: 2 },
     mealTime: 'snack',
@@ -552,6 +568,7 @@ const sampleMeals: Meal[] = [
   {
     id: '17',
     name: 'Moi Moi (Steamed Bean Pudding)',
+    imageUrl: '/plates/moi-moi.webp',
     calories: 220,
     macros: { protein: 12, carbs: 24, fat: 8, fiber: 6 },
     mealTime: 'snack',
@@ -586,6 +603,7 @@ const sampleMeals: Meal[] = [
   {
     id: '18',
     name: 'Chin Chin',
+    imageUrl: '/plates/chin-chin.webp',
     calories: 180,
     macros: { protein: 4, carbs: 28, fat: 8, fiber: 1 },
     mealTime: 'snack',
@@ -619,6 +637,7 @@ const sampleMeals: Meal[] = [
   {
     id: '19',
     name: 'Puff Puff (Nigerian Donuts)',
+    imageUrl: '/plates/puff-puff.webp',
     calories: 150,
     macros: { protein: 3, carbs: 22, fat: 6, fiber: 1 },
     mealTime: 'snack',
@@ -649,6 +668,7 @@ const sampleMeals: Meal[] = [
   {
     id: '20',
     name: 'Kilishi (Dried Spiced Meat)',
+    imageUrl: '/plates/kilishi.webp',
     calories: 160,
     macros: { protein: 24, carbs: 6, fat: 5, fiber: 1 },
     mealTime: 'snack',
